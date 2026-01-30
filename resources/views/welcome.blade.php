@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ config('app.name', 'Laravel') }}</title>
+
+</head>
+
+<body class="font-sans antialiased dark:bg-black dark:text-with/50">
+    <h1>Welcome to my web</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About us</a>
+        <a href="/contact">Contact</a>
+    </nav>
+</body>
+
+</html>
