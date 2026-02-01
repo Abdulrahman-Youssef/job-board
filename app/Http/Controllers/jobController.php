@@ -14,6 +14,9 @@ class jobController extends Controller
         // this is the clearest way to understand the MVC here we are in
         // the controlelr C calling calling the model M to show/display it in the view MVC 
         $jobs = Job::all();
-        return view("job.index" , ["jobs" => $jobs]);
+        return view("job.index", ["jobs" => $jobs]);
     }
+
+    
+
 }
