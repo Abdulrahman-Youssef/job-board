@@ -1,4 +1,4 @@
-@props(['title', 'page_title'])
+@props(['title' => "page", 'page_title'])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 

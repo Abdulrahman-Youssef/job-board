@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Post;
+
+class PostController extends Controller
+{
+    // 1. Index Method
+    public function index()
+    {
+        $posts = Post::all();
+        return view("posts.index", ["posts" => $posts]);
+    }
+
+    // 2. Create Method 
+    public function create()
+    {
+        // Ideally, this logic belongs in a 'store' method
+        Post::create([
+            "title" => "this is the first title",
+            "body" => "trying my first post",
+            "published" => 1,
+            "auther" => "abdulrhaman", // Note: Check spelling of 'author' in your database!
+        ]);
+
+        return redirect("/blog");
+    }
+
+    // 3. Show Method
+    public function show($id)
+    {
+        $post = Post::find($id);
+        return view("posts.show", ["post" => $post]);
+    }
+}
