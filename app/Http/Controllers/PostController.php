@@ -10,6 +10,9 @@ class PostController extends Controller
     // 1. Index Method
     public function index()
     {
+        /**
+         * contains all the posts from database
+         */
         $posts = Post::all();
         return view("posts.index", ["posts" => $posts]);
     }
