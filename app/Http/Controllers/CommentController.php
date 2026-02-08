@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Comment;
+use App\Models\Post;
 use Illuminate\Http\Request;
 
 class CommentController extends Controller
@@ -35,5 +36,14 @@ class CommentController extends Controller
     {
         $comment = comment::find($id);
         return view("comments.show", ["comment" => $comment]);
+    }
+
+
+    // 4. delete 
+    public function destroy(){
+        if(Comment::destroy(2)){
+            return "screenSaysthatitdeleted";
+        }
+        return "no";
     }
 }

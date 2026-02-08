@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string("content");
             $table->timestamps();
 
-            $table->foreignId('post_id')->constrained("posts");
+            $table->foreignId('post_id')->constrained("posts")->cascadeOnDelete();
         });
     }
 
