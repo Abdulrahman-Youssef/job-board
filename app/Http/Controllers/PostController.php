@@ -7,6 +7,8 @@ use App\Models\Post;
 
 class PostController extends Controller
 {
+
+    
     // 1. Index Method
     public function index()
     {
@@ -25,7 +27,7 @@ class PostController extends Controller
             "title" => "this is the first title",
             "body" => "trying my first post",
             "published" => 1,
-            "auther" => "abdulrhaman", // Note: Check spelling of 'author' in your database!
+            "author" => "abdulrhaman", // Note: Check spelling of 'author' in your database!
         ]);
 
         return redirect("/blog");
