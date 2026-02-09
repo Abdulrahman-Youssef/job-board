@@ -5,5 +5,4 @@
             <h1> {{ $post->title }} </h1>
         @endforeach
     </x-layout>
-
 </div>

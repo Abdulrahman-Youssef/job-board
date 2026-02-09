@@ -44,4 +44,13 @@ class PostController extends Controller
         }
         return "no";
     }
+
+    public function testMany()
+    {
+        $post = post::find(1);
+
+        $post->tags()->attach(1);
+
+        return redirect("/tags/index");
+    }
 }
