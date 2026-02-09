@@ -15,7 +15,7 @@ class PostController extends Controller
         /**
          * contains all the posts from database
          */
-        $posts = Post::all();
+        $posts = Post::cursorPaginate(5);
         return view("posts.index", ["posts" => $posts]);
     }
 
@@ -24,8 +24,8 @@ class PostController extends Controller
     {
         // Ideally, this logic belongs in a 'store' method
         Post::create([
-            "title" => "this is the first title",
-            "body" => "trying my first post",
+            "title" => "post for the pagination page 2",
+            "body" => "trying pagination page 2",
             "published" => 1,
             "author" => "abdulrhaman", // Note: Check spelling of 'author' in your database!
         ]);
@@ -55,4 +55,5 @@ class PostController extends Controller
 
         return redirect("/tags/index");
     }
+
 }
