@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Post extends Model
 {
     // important for the uuid 
-    use HasUuids;
+    use HasFactory, HasUuids;
 
     // we know its important becasue we have test adding the bolgs without it and it worked 
     protected $primaryKey = "id";

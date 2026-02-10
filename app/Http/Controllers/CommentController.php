@@ -22,11 +22,13 @@ class CommentController extends Controller
     public function create()
     {
         // Ideally, this logic belongs in a 'store' method
-        comment::create([   
-            "auther" => "abdulrhaman", // Note: Check spelling of 'author' in your database!
-            "content" => "trying my first post",
-            "post_id" => 1,
-        ]);
+        // comment::create([   
+        //     "auther" => "abdulrhaman", // Note: Check spelling of 'author' in your database!
+        //     "content" => "trying my first post",
+        //     "post_id" => 1,
+        // ]);
+        
+        Comment::factory(50)->create();
 
         return redirect("/comment");
     }
