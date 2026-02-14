@@ -7,30 +7,62 @@ use Illuminate\Http\Request;
 
 class TagController extends Controller
 {
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
-        $tags = Tag::all();
+        $tags = Tag::paginate(10);
 
         return view("tags.index", ["tags" => $tags]);
     }
 
-
+    /**
+     * Show the form for creating a new resource.
+     */
     public function create()
     {
-        Tag::create([
-            "title" => 'Laravel',
-        ]);
-
-        return redirect("/tags/index");
+        //
     }
 
-    public function testMany()
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
     {
-        $tag = Tag::find(1);
-
-        $tag->posts()->attach(1);
-
-        return redirect("/tags/index");
+        //
     }
 
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        $tag = Tag::find($id);
+        // move to view
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
 }

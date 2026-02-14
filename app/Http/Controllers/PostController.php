@@ -2,63 +2,69 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Http\Request;
 use App\Models\Post;
+use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
-
-
-    // 1. Index Method
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
-        /**
-         * contains all the posts from database
-         */
         $posts = Post::with("comments")->cursorPaginate(10);
+
         return view("posts.index", ["posts" => $posts]);
     }
 
-    // 2. Create Method 
+    /**
+     * Show the form for creating a new resource.
+     */
     public function create()
     {
-        // Ideally, this logic belongs in a 'store' method
-        // Post::create(
-        //          [
-        //        "title" => "post for the pagination page 2",
-        //          "body" => "trying pagination page 2",
-        //         "published" => 1,
-        //         "author" => "abdulrhaman", // Note: Check spelling of 'author' in your database!   
-        //     ]
-        // );
-        
-        Post::factory(100)->create();
-        return redirect("/blog");
+        return view("posts.create"); 
     }
 
-    // 3. Show Method
-    public function show($id)
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //@TODO: in the form section 
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
     {
         $post = Post::find($id);
+
         return view("posts.show", ["post" => $post]);
     }
 
-    public function destroy()
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
     {
-        if (Post::destroy(1)) {
-            return "screenSaysthatitdeleted";
-        }
-        return "no";
+        return view("posts.edit"); 
+        
     }
 
-    public function testMany()
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
     {
-        $post = post::find(1);
-
-        $post->tags()->attach(1);
-
-        return redirect("/tags/index");
+        //
     }
 
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
 }

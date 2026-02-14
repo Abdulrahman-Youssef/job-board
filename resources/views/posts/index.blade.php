@@ -6,7 +6,9 @@
                         {{ $post->author }}:
                         {{ $post->title }}
                     </h2>
-
+                    <h4>
+                        {{ $post->id }}
+                    </h4>
                     <div class="mt-4 ml-6">
                         <h4 class="text-sm font-semibold text-gray-500 uppercase">Comments</h4>
                         
