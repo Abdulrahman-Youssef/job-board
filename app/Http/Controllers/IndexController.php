@@ -6,17 +6,9 @@ use Illuminate\Http\Request;
 
 class IndexController extends Controller
 {
-    function index (){
+    public function __invoke(Request $request){
         return view("index");
     }
 
-    function contact()
-    {
-        return view("contact");
-    }
-    
-    function about_us()
-    {
-        return view("about_us");
-    }
+   
 }
