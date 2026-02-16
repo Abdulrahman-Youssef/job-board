@@ -1,5 +1,4 @@
 <?php
-
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ContactController;
@@ -15,7 +14,7 @@ Route::get('/contact', ContactController::class);
 
 Route::get('/about_us', AboutController::class);
 
-Route::get('/job', [JobController::class, "index"]);
+Route::get('/jobs', [JobController::class, "index"]);
 
 Route::resource("blogs", PostController::class);
 
