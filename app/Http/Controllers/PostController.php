@@ -30,6 +30,20 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
+
+        $validation = $request->validate([
+            "title" => "required|max:20",
+            "content" => "required|max:20",
+            "author" => "required|max:20",
+        ],
+        [
+            "title" => "filed is required",
+            "content" => "filed is required",
+            "author" => "filed is required",
+        ]);
+
+
+
         print_r(request()->all());
         //@TODO: in the form section 
     }
